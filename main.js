@@ -3,6 +3,8 @@ const gifFrames = require('gif-frames');
 const baseGetPixels = require('get-pixels')
 const sharp = require('sharp');
 
+const frameGap = 1;
+
 function streamToBuffer(stream) {
   return new Promise((resolve, reject) => {
     const buffer = [];
@@ -137,7 +139,7 @@ function scan(pixels, direction, predicate) {
 
   await sharp({
     create: {
-      width: frameWidth * frameImages.length,
+      width: (frameWidth * frameImages.length) + (frameGap * (frameImages.length - 1)),
       height: frameHeight,
       channels: 4,
       background: 'transparent',
@@ -146,7 +148,7 @@ function scan(pixels, direction, predicate) {
     .composite(croppedFrames.map((frame, i) => ({
       input: frame,
       top: 0,
-      left: frameWidth * i,
+      left: (frameWidth + frameGap) * i,
     })))
     .toFile(outputPath);
 })();
