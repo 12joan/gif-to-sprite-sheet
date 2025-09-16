@@ -121,10 +121,10 @@ function scan(pixels, direction, predicate) {
   const endX = Math.max(...endXs);
   const endY = Math.max(...endYs);
 
-  const frameWidth = endX - startX;
-  const frameHeight = endY - startY;
+  const frameWidth = endX - startX + 1;
+  const frameHeight = endY - startY + 1;
 
-  console.log(`frame width: ${frameWidth}px`);
+  console.log(`Frame size: ${frameWidth}x${frameHeight}`);
 
   const croppedFrames = await Promise.all(frameImages.map(
     (frameImage) => sharp(frameImage)
